@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #FFF5E1; 
+      color: #2F4F4F; 
+      transition: all 0.3s ease-in-out;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      height: 10vh;
+      color: #4B3832;
+      background-color: blanchedalmond; 
+      display: flex;
+      align-items: center;
+    }
+
+    .nav a {
+      font-size: 20px;
+      text-decoration: none;
+      color: #4B3832; 
+      width: 20vw;
+      margin-left: 6vw;
+    }
+
+    #button {
+      margin-right: 6vw;
+      background-color: #FFEBCD;
+      color: #FF6F61;
+      padding: 10px 20px;
+      border: 1px solid #FF6F61;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .about {
+      padding: 5vh 10vw;
+      line-height: 1.6;
+    }
+
+    #heading {
+      font-size: 42px;
+      text-align: center;
+      margin-top: 5vh;
+      margin-bottom: 2vh;
+    }
+
+    p {
+      font-size: 22px;
+    }
+  </style>
+</head>
+
+<body id="homeContainer">
+  <div class="nav">
+    <a href="home.html">Home</a>
+    <a href="lightDarkMode.html">Products</a>
+    <a href="aboutUs.html">About Us</a>
+    <button id="button" onclick="changeMode()">Switch Theme</button>
+  </div>
+
+  <div class="about">
+    <h1 id="heading">About Us</h1>
+    
+    <p>Welcome to The Store, where fashion, tech, and accessories come together. We offer stylish clothing for men and women, elegant jewelry, and the latest in electronics.</p>
+    <p>Our products are chosen for quality and design, helping you express your style, stay connected, and find something special without breaking the bank.</p>
+    <p>At The Store, we believe shopping should be simple, affordable, and a little bit exciting. That's why we bring you only the best - all in one place.</p>
+  </div>
+
+  <script>
+    let body = document.getElementById("homeContainer");
+    let button = document.getElementById("button");
+    let heading = document.getElementById("heading");
+    let lightMode = true;
+
+    function applyLightMode() {
+      body.style.backgroundColor = "#FFF5E1";
+      body.style.color = "#2F4F4F";
+      heading.style.color = "#2F4F4F";
+      button.style.backgroundColor = "#FFEBCD";
+      button.style.color = "#FF7F50";
+      button.innerHTML = "Switch to Dark Mode";
+    }
+
+    function applyDarkMode() {
+      body.style.backgroundColor = "#2F4F4F";
+      body.style.color = "#FFEBCD";
+      heading.style.color = "blanchedalmond";
+      button.style.backgroundColor = "#1E1E1E";
+      button.style.color = "#FF7F50";
+      button.innerHTML = "Switch to Light Mode";
+    }
+
+    function changeMode() {
+      if (lightMode) {
+        localStorage.setItem("mode", "light");
+        applyLightMode();
+        lightMode = false;
+      } else {
+        localStorage.setItem("mode", "dark");
+        applyDarkMode();
+        lightMode = true;
+      }
+    }
+
+    window.onload = function () {
+      const savedMode = localStorage.getItem("mode");
+      if (savedMode === "dark") {
+        applyDarkMode();
+        lightMode = false;
+      } else {
+        applyLightMode();
+        lightMode = true;
+      }
+    };
+  </script>
+</body>
+</html>
